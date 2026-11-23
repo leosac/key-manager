@@ -135,6 +135,10 @@ namespace Leosac.KeyManager.Library.UI.Domain
                 {
                     IOError = ex.Message;
                 }
+                catch (IOException ex)
+                {
+                    IOError = ex.Message;
+                }
             }
             noDirUpdate = false;
         }
