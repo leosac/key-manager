@@ -11,9 +11,6 @@
              xmlns:converters="clr-namespace:Leosac.KeyManager.Library.UI.Converters"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800">
-    <UserControl.Resources>
-        <converters:KeyLeakUriConverter x:Key="KeyLeakUriConverter" />
-    </UserControl.Resources>
     <Grid>
         <DockPanel>
             <materialDesign:ColorZone Padding="16"
