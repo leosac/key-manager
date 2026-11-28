@@ -18,6 +18,17 @@ Please follow the issue template as close as possible.
 
 Any code contribution / pull request first requires to [sign the CLA](https://cla-assistant.io/leosac/key-manager). You will be invited for signing process by CLA Assitant bot when submiting a PR for the first time.
 
+### Test coverage
+
+Run the existing test projects on Windows with the generated-code exclusions:
+
+```powershell
+dotnet test .\KeyManager.Library.Tests\KeyManager.Library.Tests.csproj --collect:"XPlat Code Coverage" --settings .\coverage.runsettings
+dotnet test .\KeyManager.Library.KeyStore.NXP_SAM.Tests\KeyManager.Library.KeyStore.NXP_SAM.Tests.csproj --collect:"XPlat Code Coverage" --settings .\coverage.runsettings
+```
+
+Each command produces a Cobertura report in its `TestResults` directory. These reports cover only assemblies available to the corresponding test project, not the whole solution. Do not average their percentages: assemblies can appear in both reports and other production projects are not measured at all. A solution-wide percentage requires merging coverage by source line, including all in-scope production assemblies in the denominator, and identifying hardware-dependent code separately. The settings exclude generated files under `obj` and common generated C# filenames; `.resx` files are not executable code.
+
 ## *Keys* terminology
 
 ## Key Store

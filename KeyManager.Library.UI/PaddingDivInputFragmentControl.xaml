@@ -19,7 +19,7 @@
                                           CurrentValue="{Binding Fragment.PadLength, ElementName=userControl, Mode=TwoWay}"
                                           HelperText="{x:Static properties:Resources.PadLength}"
                                           Hint="{x:Static properties:Resources.PadLength}"/>
-        <TextBox Grid.Row="1" MaxLength="2" Margin="5"
+        <TextBox Grid.Row="1" MaxLength="3" Margin="5"
                  materialDesign:HintAssist.HelperText="{x:Static properties:Resources.PadByte}"
                  materialDesign:HintAssist.Hint="{x:Static properties:Resources.PadByte}"
                  Text="{Binding Fragment.PadByte, ElementName=userControl, Mode=TwoWay}"/>

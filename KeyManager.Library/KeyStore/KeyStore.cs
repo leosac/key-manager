@@ -779,8 +779,11 @@ namespace Leosac.KeyManager.Library.KeyStore
                 return null;
             var sb = new StringBuilder();
             foreach (var input in divInput)
+            {
                 sb.Append(input.GetFragment(divContext));
-            return divContext.CurrentDivInput = sb.ToString();
+                divContext.CurrentDivInput = sb.ToString();
+            }
+            return divContext.CurrentDivInput;
         }
 
         protected void OnKeyEntryRetrieved(KeyEntry keyEntry)

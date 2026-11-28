@@ -30,6 +30,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KeyManager.Library.KeyGen\KeyManager.Library.KeyGen.csproj" />
+    <ProjectReference Include="..\KeyManager.Library.KeyStore.Memory\KeyManager.Library.KeyStore.Memory.csproj" />
+    <ProjectReference Include="..\KeyManager.Library.KeyStore.File\KeyManager.Library.KeyStore.File.csproj" />
+    <ProjectReference Include="..\KeyManager.Library.KeyStore.KeePass\KeyManager.Library.KeyStore.KeePass.csproj" />
+    <ProjectReference Include="..\KeyManager.Library.KeyStore.LCP\KeyManager.Library.KeyStore.LCP.csproj" />
   </ItemGroup>
 
 </Project>

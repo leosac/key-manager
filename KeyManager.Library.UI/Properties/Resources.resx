@@ -466,10 +466,10 @@
     <value>Options</value>
   </data>
   <data name="PadByte" xml:space="preserve">
-    <value>Byte</value>
+    <value>Padding byte (decimal 0–255)</value>
   </data>
   <data name="PadLength" xml:space="preserve">
-    <value>Padding Length</value>
+    <value>Padded length (bytes)</value>
   </data>
   <data name="Passphrase" xml:space="preserve">
     <value>Passphrase</value>

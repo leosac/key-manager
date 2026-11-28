@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Leosac.KeyManager.Library.DivInput
+﻿namespace Leosac.KeyManager.Library.DivInput
 {
     public class PaddingDivInputFragment : DivInputFragment
     {
@@ -36,18 +34,16 @@ namespace Leosac.KeyManager.Library.DivInput
 
         public override string GetFragment(DivInputContext context)
         {
-            int length = (context.CurrentDivInput?.Length).GetValueOrDefault(0);
-            if (PadByte <= length)
+            ArgumentOutOfRangeException.ThrowIfNegative(PadLength);
+            int length = Convert.FromHexString(context.CurrentDivInput ?? string.Empty).Length;
+            if (PadLength <= length)
             {
                 return string.Empty;
             }
 
-            var b = new byte[PadByte - length];
-            for (int i = 0; i < b.Length; ++i)
-            {
-                b[i] = PadByte;
-            }
-            return Convert.ToHexString(b);
+            var padding = new byte[PadLength - length];
+            Array.Fill(padding, PadByte);
+            return Convert.ToHexString(padding);
         }
     }
 }

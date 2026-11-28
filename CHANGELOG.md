@@ -1,3 +1,6 @@
+# Unreleased
+ - Fix diversification input padding to use the configured target length in bytes and the preceding fragments
+
 # v1.29.0 - 10/13/2026
  - Make latest edited key entry highlight more visible
  - Add Reviewed information to Key Entry edition by changing Edit icon to outline version
