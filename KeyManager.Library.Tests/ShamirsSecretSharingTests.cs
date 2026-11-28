@@ -44,5 +44,38 @@ namespace Leosac.KeyManager.Library.Tests
             Assert.IsNotNull(fragments);
             Assert.IsTrue(fragments.Length == 3);
         }
+
+        [TestMethod]
+        [DataRow("00", 3)]
+        [DataRow("00112233445566778899AABBCCDDEEFF", 3)]
+        [DataRow("FF000000", 5)]
+        [DataRow("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", 5)]
+        public void CreateFragments_ThresholdSubsetsRecoverExactSecret(string secretHex, int count)
+        {
+            var secret = Convert.FromHexString(secretHex);
+            var fragments = _sharing.CreateFragments(secret, count);
+            Assert.IsNotNull(fragments);
+            Assert.AreEqual(count, fragments.Length);
+            Assert.IsTrue(fragments.All(fragment => fragment.Split('-').Length == 3));
+
+            var threshold = (int)Math.Ceiling(count * 2.0 / 3);
+            for (int mask = 0; mask < (1 << count); ++mask)
+            {
+                var subset = fragments.Where((_, index) => (mask & (1 << index)) != 0).ToArray();
+                if (subset.Length == threshold)
+                {
+                    CollectionAssert.AreEqual(secret, _sharing.ComputeFragments(subset));
+                }
+            }
+        }
+
+        [TestMethod]
+        public void CreateFragments_ValidatesInputs()
+        {
+            Assert.IsNull(_sharing.CreateFragments(null, 3));
+            Assert.IsNull(_sharing.CreateFragments([], 3));
+            var error = Assert.ThrowsExactly<ArgumentException>(() => _sharing.CreateFragments([1], 2));
+            Assert.AreEqual("nbFragments", error.ParamName);
+        }
     }
 }

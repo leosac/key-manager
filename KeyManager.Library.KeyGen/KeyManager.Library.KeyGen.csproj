@@ -41,8 +41,8 @@
 
   <ItemGroup>
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
-    <PackageReference Include="Crc32.NET" Version="1.2.0" />
-    <PackageReference Include="SecretSharingDotNet" Version="0.14.0" />
+    <PackageReference Include="Crc32.NET" Version="2.1.0" />
+    <PackageReference Include="SecretSharingDotNet" Version="1.2.0" />
   </ItemGroup>
 
 </Project>
