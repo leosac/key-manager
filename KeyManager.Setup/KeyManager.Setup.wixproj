@@ -10,6 +10,7 @@
 	    <InstallerVersion>$(ProductReleaseVersion).0</InstallerVersion>
 		<DefineConstants>$(DefineConstants);Version=$(InstallerVersion)</DefineConstants>
 		<OutputName>$(MSBuildProjectName)-$(ProductReleaseVersion)</OutputName>
+	<Cultures>en-US</Cultures>
 	</PropertyGroup>
   <PropertyGroup Condition="'$(SignedBinariesPath)' != ''">
     <DefineConstants>$(DefineConstants);SignedBinariesPath=$(SignedBinariesPath)</DefineConstants>
