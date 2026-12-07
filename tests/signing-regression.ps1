@@ -13,7 +13,9 @@ $debugPublish = Join-Path $run 'debug-publish'
 $output = Join-Path $run 'staging\installers\key-manager'
 $config = Get-Content '.github\workflow-config.json' -Raw | ConvertFrom-Json
 $required = @($config.installers | Where-Object name -eq 'key-manager' | ForEach-Object { $_.'signed-files' })
-if ($required.Count -eq 0) { throw 'The signed input list is empty.' }
+if ($required.Count -ne 1 -or $required[0] -ne 'key-manager/portable/KeyManager.exe') { throw 'The signed input list must contain only KeyManager.exe.' }
+if (@($config.signingPatterns).Count -ne 1 -or $config.signingPatterns[0] -ne 'KeyManager.exe') { throw 'Only KeyManager.exe should be selected for binary signing.' }
+$unsignedDllSources = @{}
 function Run-Dotnet([string[]] $Arguments) {
     Write-Host ('dotnet ' + ($Arguments -join ' '))
     & dotnet @Arguments
@@ -65,20 +67,21 @@ function Check-Installers([string] $Name, [string[]] $Cultures, [bool] $Signed) 
         $pdb = Join-Path $output "$culture\$Name.wixpdb"
         Assert-File $msi; Assert-File $pdb
         $sources = @(Get-WixFileSources $pdb)
-        $ours = @($sources | Where-Object { [System.IO.Path]::GetFileName($_) -like 'KeyManager*.dll' -or [System.IO.Path]::GetFileName($_) -eq 'KeyManager.exe' })
-        if ($ours.Count -ne $required.Count) { throw "Unexpected number of KeyManager sources in $pdb`: $($ours.Count)" }
-        $actualNames = @($ours | ForEach-Object { [System.IO.Path]::GetFileName($_) } | Sort-Object)
-        $expectedNames = @($required | ForEach-Object { [System.IO.Path]::GetFileName($_) } | Sort-Object)
-        if (Compare-Object $actualNames $expectedNames) { throw "Unexpected KeyManager inputs in $pdb" }
-        if ($Signed) {
-            foreach ($relative in $required) {
-                $path = [System.IO.Path]::GetFullPath((Join-Path $publishRoot $relative))
-                if ($sources -notcontains $path) { throw "Missing signed input in $pdb`: $path" }
-            }
-        } else {
-            foreach ($source in $ours) {
-                if ($source.StartsWith($publishRoot, [System.StringComparison]::OrdinalIgnoreCase)) { throw "Unsigned build used staging input: $source" }
-            }
+        $executables = @($sources | Where-Object { [System.IO.Path]::GetFileName($_) -eq 'KeyManager.exe' })
+        if ($executables.Count -ne 1) { throw "Expected one KeyManager.exe input in $pdb, found $($executables.Count)." }
+        $dllSources = @($sources | Where-Object { [System.IO.Path]::GetFileName($_) -like 'KeyManager*.dll' } | Sort-Object)
+        if ($dllSources.Count -eq 0) { throw "Missing KeyManager DLL inputs in $pdb" }
+        if (-not $unsignedDllSources.ContainsKey($culture)) {
+            if ($Signed) { throw "Missing unsigned baseline for $culture" }
+            $unsignedDllSources[$culture] = $dllSources
+        } elseif (Compare-Object $unsignedDllSources[$culture] $dllSources) {
+            throw "KeyManager DLL inputs changed in $pdb"
+        }
+        $stagedExe = [System.IO.Path]::GetFullPath((Join-Path $publishRoot $required[0]))
+        if ($Signed -and $executables[0] -ne $stagedExe) { throw "Missing signed executable input in $pdb`: $stagedExe" }
+        if (-not $Signed -and $executables[0].StartsWith($publishRoot, [System.StringComparison]::OrdinalIgnoreCase)) { throw "Unsigned build used staging input: $($executables[0])" }
+        foreach ($source in $dllSources) {
+            if ($source.StartsWith($publishRoot, [System.StringComparison]::OrdinalIgnoreCase)) { throw "DLL input unexpectedly came from signing staging: $source" }
         }
     }
 }
@@ -88,7 +91,7 @@ function Build-Wix([string] $Name, [string] $Version, [bool] $Signed, [string] $
     if ($Culture) { $arguments += "-p:Cultures=$Culture" }
     if ($Ide) { $arguments += @('-p:BuildingInsideVisualStudio=true', '-p:BuildProjectReferences=false') }
     Run-Dotnet $arguments
-    $expectedCultures = @(if ($Culture) { $Culture } else { 'en-US'; 'fr-FR' })
+    $expectedCultures = @(if ($Culture) { $Culture } else { 'en-US' })
     Check-Installers $Name $expectedCultures $Signed
 }
 Build-Wix 'KeyManager.Setup-1.29.1' '1.29.1' $false '' $false

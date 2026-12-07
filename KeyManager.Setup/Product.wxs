@@ -1,40 +1,10 @@
 ﻿<?include config.wxi ?>
 <?ifdef SignedBinariesPath ?>
-  <?define KeyManagerPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.dll" ?>
   <?define KeyManagerExePath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.exe" ?>
-  <?define KeyManagerLibraryPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.dll" ?>
-  <?define KeyManagerLibraryKeyGenPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.KeyGen.dll" ?>
-  <?define KeyManagerLibraryPluginPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.Plugin.dll" ?>
-  <?define KeyManagerLibraryPluginUIPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.Plugin.UI.dll" ?>
-  <?define KeyManagerLibraryUIPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreFilePath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\KeyManager.Library.KeyStore.File.dll" ?>
-  <?define KeyManagerLibraryKeyStoreFileUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\KeyManager.Library.KeyStore.File.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreHSM_PKCS11Path = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\KeyManager.Library.KeyStore.HSM_PKCS11.dll" ?>
-  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\KeyManager.Library.KeyStore.HSM_PKCS11.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreLCPPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\KeyManager.Library.KeyStore.LCP.dll" ?>
-  <?define KeyManagerLibraryKeyStoreLCPUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\KeyManager.Library.KeyStore.LCP.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreMemoryPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\Memory\KeyManager.Library.KeyStore.Memory.dll" ?>
-  <?define KeyManagerLibraryKeyStoreMemoryUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\Memory\KeyManager.Library.KeyStore.Memory.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreNXP_SAMPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\KeyManager.Library.KeyStore.NXP_SAM.dll" ?>
-  <?define KeyManagerLibraryKeyStoreNXP_SAMUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\KeyManager.Library.KeyStore.NXP_SAM.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreCNGPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\KeyManager.Library.KeyStore.CNG.dll" ?>
-  <?define KeyManagerLibraryKeyStoreCNGUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\KeyManager.Library.KeyStore.CNG.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreSAM_SEPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\KeyManager.Library.KeyStore.SAM_SE.dll" ?>
-  <?define KeyManagerLibraryKeyStoreSAM_SEUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\KeyManager.Library.KeyStore.SAM_SE.UI.dll" ?>
-  <?define KeyManagerLibraryKeyStoreKeePassPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\KeyManager.Library.KeyStore.KeePass.dll" ?>
-  <?define KeyManagerLibraryKeyStoreKeePassUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\KeyManager.Library.KeyStore.KeePass.UI.dll" ?>
-  <?define KeyManagerResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\fr\KeyManager.resources.dll" ?>
-  <?define KeyManagerLibraryUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\fr\KeyManager.Library.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreFileUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\fr\KeyManager.Library.KeyStore.File.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\fr\KeyManager.Library.KeyStore.HSM_PKCS11.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreLCPUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\fr\KeyManager.Library.KeyStore.LCP.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreNXP_SAMUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\fr\KeyManager.Library.KeyStore.NXP_SAM.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreSAM_SEUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\fr\KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreCNGUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\fr\KeyManager.Library.KeyStore.CNG.UI.resources.dll" ?>
-  <?define KeyManagerLibraryKeyStoreKeePassUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\fr\KeyManager.Library.KeyStore.KeePass.UI.resources.dll" ?>
 <?else ?>
-  <?define KeyManagerPath = "$(var.KeyManager.TargetPath)" ?>
   <?define KeyManagerExePath = "$(var.KeyManager.TargetDir)\KeyManager.exe" ?>
+<?endif ?>
+  <?define KeyManagerPath = "$(var.KeyManager.TargetPath)" ?>
   <?define KeyManagerLibraryPath = "$(var.KeyManager.Library.TargetPath)" ?>
   <?define KeyManagerLibraryKeyGenPath = "$(var.KeyManager.Library.KeyGen.TargetPath)" ?>
   <?define KeyManagerLibraryPluginPath = "$(var.KeyManager.Library.Plugin.TargetPath)" ?>
@@ -65,7 +35,6 @@
   <?define KeyManagerLibraryKeyStoreSAM_SEUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetDir)\fr\KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll" ?>
   <?define KeyManagerLibraryKeyStoreCNGUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.CNG.UI.TargetDir)\fr\KeyManager.Library.KeyStore.CNG.UI.resources.dll" ?>
   <?define KeyManagerLibraryKeyStoreKeePassUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.KeePass.UI.TargetDir)\fr\KeyManager.Library.KeyStore.KeePass.UI.resources.dll" ?>
-<?endif ?>
 
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui" xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
 	<Package Name="$(var.ProductName)" Version="$(var.Version)" Manufacturer="$(var.Manufacturer)" UpgradeCode="fd14ef4f-fe2a-44ce-a744-9d0103039487" InstallerVersion="200">
