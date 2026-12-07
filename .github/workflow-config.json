@@ -12,8 +12,43 @@
     {
       "name": "key-manager",
       "project": "KeyManager.Setup/KeyManager.Setup.wixproj",
-      "properties": { "Platform": "x64" },
-      "signed-files": "all"
+      "properties": {
+        "Platform": "x64"
+      },
+      "signed-files": [
+        "key-manager/portable/KeyManager.dll",
+        "key-manager/portable/KeyManager.exe",
+        "key-manager/portable/KeyManager.Library.dll",
+        "key-manager/portable/KeyManager.Library.KeyGen.dll",
+        "key-manager/portable/KeyManager.Library.Plugin.dll",
+        "key-manager/portable/KeyManager.Library.Plugin.UI.dll",
+        "key-manager/portable/KeyManager.Library.UI.dll",
+        "key-manager/portable/Plugins/File/KeyManager.Library.KeyStore.File.dll",
+        "key-manager/portable/Plugins/File/KeyManager.Library.KeyStore.File.UI.dll",
+        "key-manager/portable/Plugins/HSM_PKCS11/KeyManager.Library.KeyStore.HSM_PKCS11.dll",
+        "key-manager/portable/Plugins/HSM_PKCS11/KeyManager.Library.KeyStore.HSM_PKCS11.UI.dll",
+        "key-manager/portable/Plugins/LCP/KeyManager.Library.KeyStore.LCP.dll",
+        "key-manager/portable/Plugins/LCP/KeyManager.Library.KeyStore.LCP.UI.dll",
+        "key-manager/portable/Plugins/Memory/KeyManager.Library.KeyStore.Memory.dll",
+        "key-manager/portable/Plugins/Memory/KeyManager.Library.KeyStore.Memory.UI.dll",
+        "key-manager/portable/Plugins/NXP_SAM/KeyManager.Library.KeyStore.NXP_SAM.dll",
+        "key-manager/portable/Plugins/NXP_SAM/KeyManager.Library.KeyStore.NXP_SAM.UI.dll",
+        "key-manager/portable/Plugins/CNG/KeyManager.Library.KeyStore.CNG.dll",
+        "key-manager/portable/Plugins/CNG/KeyManager.Library.KeyStore.CNG.UI.dll",
+        "key-manager/portable/Plugins/SAM_SE/KeyManager.Library.KeyStore.SAM_SE.dll",
+        "key-manager/portable/Plugins/SAM_SE/KeyManager.Library.KeyStore.SAM_SE.UI.dll",
+        "key-manager/portable/Plugins/KeePass/KeyManager.Library.KeyStore.KeePass.dll",
+        "key-manager/portable/Plugins/KeePass/KeyManager.Library.KeyStore.KeePass.UI.dll",
+        "key-manager/portable/fr/KeyManager.resources.dll",
+        "key-manager/portable/fr/KeyManager.Library.UI.resources.dll",
+        "key-manager/portable/Plugins/File/fr/KeyManager.Library.KeyStore.File.UI.resources.dll",
+        "key-manager/portable/Plugins/HSM_PKCS11/fr/KeyManager.Library.KeyStore.HSM_PKCS11.UI.resources.dll",
+        "key-manager/portable/Plugins/LCP/fr/KeyManager.Library.KeyStore.LCP.UI.resources.dll",
+        "key-manager/portable/Plugins/NXP_SAM/fr/KeyManager.Library.KeyStore.NXP_SAM.UI.resources.dll",
+        "key-manager/portable/Plugins/SAM_SE/fr/KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll",
+        "key-manager/portable/Plugins/CNG/fr/KeyManager.Library.KeyStore.CNG.UI.resources.dll",
+        "key-manager/portable/Plugins/KeePass/fr/KeyManager.Library.KeyStore.KeePass.UI.resources.dll"
+      ]
     }
   ],
   "snapshotInstallerProperties": {

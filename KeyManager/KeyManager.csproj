@@ -33,10 +33,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\KeyManager.Library.KeyGen\KeyManager.Library.KeyGen.csproj" />
     <ProjectReference Include="..\KeyManager.Library.Plugin.UI\KeyManager.Library.Plugin.UI.csproj" />
     <ProjectReference Include="..\KeyManager.Library.Plugin\KeyManager.Library.Plugin.csproj" />
     <ProjectReference Include="..\KeyManager.Library.UI\KeyManager.Library.UI.csproj" />
     <ProjectReference Include="..\KeyManager.Library\KeyManager.Library.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.File.UI\KeyManager.Library.KeyStore.File.UI.csproj" PluginName="File" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.HSM_PKCS11.UI\KeyManager.Library.KeyStore.HSM_PKCS11.UI.csproj" PluginName="HSM_PKCS11" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.LCP.UI\KeyManager.Library.KeyStore.LCP.UI.csproj" PluginName="LCP" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.Memory.UI\KeyManager.Library.KeyStore.Memory.UI.csproj" PluginName="Memory" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.NXP_SAM.UI\KeyManager.Library.KeyStore.NXP_SAM.UI.csproj" PluginName="NXP_SAM" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.CNG.UI\KeyManager.Library.KeyStore.CNG.UI.csproj" PluginName="CNG" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.SAM_SE.UI\KeyManager.Library.KeyStore.SAM_SE.UI.csproj" PluginName="SAM_SE" />
+    <_KeyStorePlugin Include="..\KeyManager.Library.KeyStore.KeePass.UI\KeyManager.Library.KeyStore.KeePass.UI.csproj" PluginName="KeePass" />
   </ItemGroup>
 
   <ItemGroup>
@@ -63,5 +75,22 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="@(_KeyStorePlugin)" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <SamSeNativeConfiguration Condition="'$(SamSeNativeConfiguration)' == ''">$(Configuration)</SamSeNativeConfiguration>
+    <SamSeNativeConfiguration Condition="'$(SamSeNativeConfiguration)' == 'Debug' and !Exists('$(MSBuildThisFileDirectory)..\KeyManager.Library.KeyStore.SAM_SE\DLL\Debug')">Release</SamSeNativeConfiguration>
+  </PropertyGroup>
+
+  <Target Name="PublishKeyStorePlugins" AfterTargets="Publish">
+    <MSBuild Projects="@(_KeyStorePlugin)" Targets="Publish"
+             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained;OutDir;OutputPath"
+             Properties="PublishDir=$(PublishDir)Plugins\%(_KeyStorePlugin.PluginName)\" />
+    <Copy SourceFiles="..\KeyManager.Library.KeyStore.SAM_SE\DLL\$(SamSeNativeConfiguration)\LibFT260.dll;..\KeyManager.Library.KeyStore.SAM_SE\DLL\$(SamSeNativeConfiguration)\SPSE_DLL.dll"
+          DestinationFolder="$(PublishDir)Plugins\SAM_SE" />
+  </Target>
 
 </Project>

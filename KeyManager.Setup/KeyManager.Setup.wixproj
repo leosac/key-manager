@@ -8,11 +8,19 @@
     <PropertyGroup>
 	    <AcceptEula>wix7</AcceptEula>
 	    <InstallerVersion>$(ProductReleaseVersion).0</InstallerVersion>
-	    <DefineConstants>$(DefineConstants);Version=$(InstallerVersion)</DefineConstants>
-	    <OutputName>$(MSBuildProjectName)-$(ProductReleaseVersion)</OutputName>
-    </PropertyGroup>
+		<DefineConstants>$(DefineConstants);Version=$(InstallerVersion)</DefineConstants>
+		<OutputName>$(MSBuildProjectName)-$(ProductReleaseVersion)</OutputName>
+	</PropertyGroup>
+  <PropertyGroup Condition="'$(SignedBinariesPath)' != ''">
+    <DefineConstants>$(DefineConstants);SignedBinariesPath=$(SignedBinariesPath)</DefineConstants>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+	<ProjectReference>
+	  <GlobalPropertiesToRemove>OutDir;OutputPath</GlobalPropertiesToRemove>
+	</ProjectReference>
+  </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="..\KeyManager.Library.KeyGen\KeyManager.Library.KeyGen.csproj" />
+	<ProjectReference Include="..\KeyManager.Library.KeyGen\KeyManager.Library.KeyGen.csproj" />
     <ProjectReference Include="..\KeyManager.Library.KeyStore.CNG.UI\KeyManager.Library.KeyStore.CNG.UI.csproj" />
     <ProjectReference Include="..\KeyManager.Library.KeyStore.CNG\KeyManager.Library.KeyStore.CNG.csproj" />
     <ProjectReference Include="..\KeyManager.Library.KeyStore.File.UI\KeyManager.Library.KeyStore.File.UI.csproj">
@@ -138,4 +146,11 @@
     <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
     <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
-</Project>
+  <Target Name="TrackSigningInputs" BeforeTargets="ReadPreviousBindInputsAndBuiltOutputs">
+    <WriteLinesToFile File="$(IntermediateOutputPath)SigningInputs.txt"
+                      Lines="SignedBinariesPath=$(SignedBinariesPath)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Content Include="$(IntermediateOutputPath)SigningInputs.txt" />
+    </ItemGroup>
+  </Target>
+  </Project>

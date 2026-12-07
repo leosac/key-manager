@@ -1,4 +1,72 @@
 ﻿<?include config.wxi ?>
+<?ifdef SignedBinariesPath ?>
+  <?define KeyManagerPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.dll" ?>
+  <?define KeyManagerExePath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.exe" ?>
+  <?define KeyManagerLibraryPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.dll" ?>
+  <?define KeyManagerLibraryKeyGenPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.KeyGen.dll" ?>
+  <?define KeyManagerLibraryPluginPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.Plugin.dll" ?>
+  <?define KeyManagerLibraryPluginUIPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.Plugin.UI.dll" ?>
+  <?define KeyManagerLibraryUIPath = "$(var.SignedBinariesPath)\key-manager\portable\KeyManager.Library.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreFilePath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\KeyManager.Library.KeyStore.File.dll" ?>
+  <?define KeyManagerLibraryKeyStoreFileUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\KeyManager.Library.KeyStore.File.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11Path = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\KeyManager.Library.KeyStore.HSM_PKCS11.dll" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\KeyManager.Library.KeyStore.HSM_PKCS11.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreLCPPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\KeyManager.Library.KeyStore.LCP.dll" ?>
+  <?define KeyManagerLibraryKeyStoreLCPUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\KeyManager.Library.KeyStore.LCP.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreMemoryPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\Memory\KeyManager.Library.KeyStore.Memory.dll" ?>
+  <?define KeyManagerLibraryKeyStoreMemoryUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\Memory\KeyManager.Library.KeyStore.Memory.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\KeyManager.Library.KeyStore.NXP_SAM.dll" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\KeyManager.Library.KeyStore.NXP_SAM.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreCNGPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\KeyManager.Library.KeyStore.CNG.dll" ?>
+  <?define KeyManagerLibraryKeyStoreCNGUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\KeyManager.Library.KeyStore.CNG.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\KeyManager.Library.KeyStore.SAM_SE.dll" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\KeyManager.Library.KeyStore.SAM_SE.UI.dll" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\KeyManager.Library.KeyStore.KeePass.dll" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassUIPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\KeyManager.Library.KeyStore.KeePass.UI.dll" ?>
+  <?define KeyManagerResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\fr\KeyManager.resources.dll" ?>
+  <?define KeyManagerLibraryUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\fr\KeyManager.Library.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreFileUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\File\fr\KeyManager.Library.KeyStore.File.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\HSM_PKCS11\fr\KeyManager.Library.KeyStore.HSM_PKCS11.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreLCPUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\LCP\fr\KeyManager.Library.KeyStore.LCP.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\NXP_SAM\fr\KeyManager.Library.KeyStore.NXP_SAM.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\SAM_SE\fr\KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreCNGUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\CNG\fr\KeyManager.Library.KeyStore.CNG.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassUIResourcesFrPath = "$(var.SignedBinariesPath)\key-manager\portable\Plugins\KeePass\fr\KeyManager.Library.KeyStore.KeePass.UI.resources.dll" ?>
+<?else ?>
+  <?define KeyManagerPath = "$(var.KeyManager.TargetPath)" ?>
+  <?define KeyManagerExePath = "$(var.KeyManager.TargetDir)\KeyManager.exe" ?>
+  <?define KeyManagerLibraryPath = "$(var.KeyManager.Library.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyGenPath = "$(var.KeyManager.Library.KeyGen.TargetPath)" ?>
+  <?define KeyManagerLibraryPluginPath = "$(var.KeyManager.Library.Plugin.TargetPath)" ?>
+  <?define KeyManagerLibraryPluginUIPath = "$(var.KeyManager.Library.Plugin.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryUIPath = "$(var.KeyManager.Library.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreFilePath = "$(var.KeyManager.Library.KeyStore.File.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreFileUIPath = "$(var.KeyManager.Library.KeyStore.File.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11Path = "$(var.KeyManager.Library.KeyStore.HSM_PKCS11.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIPath = "$(var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreLCPPath = "$(var.KeyManager.Library.KeyStore.LCP.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreLCPUIPath = "$(var.KeyManager.Library.KeyStore.LCP.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreMemoryPath = "$(var.KeyManager.Library.KeyStore.Memory.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreMemoryUIPath = "$(var.KeyManager.Library.KeyStore.Memory.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMPath = "$(var.KeyManager.Library.KeyStore.NXP_SAM.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMUIPath = "$(var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreCNGPath = "$(var.KeyManager.Library.KeyStore.CNG.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreCNGUIPath = "$(var.KeyManager.Library.KeyStore.CNG.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEPath = "$(var.KeyManager.Library.KeyStore.SAM_SE.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEUIPath = "$(var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassPath = "$(var.KeyManager.Library.KeyStore.KeePass.TargetPath)" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassUIPath = "$(var.KeyManager.Library.KeyStore.KeePass.UI.TargetPath)" ?>
+  <?define KeyManagerResourcesFrPath = "$(var.KeyManager.TargetDir)\fr\KeyManager.resources.dll" ?>
+  <?define KeyManagerLibraryUIResourcesFrPath = "$(var.KeyManager.Library.UI.TargetDir)\fr\KeyManager.Library.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreFileUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.File.UI.TargetDir)\fr\KeyManager.Library.KeyStore.File.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreHSM_PKCS11UIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetDir)\fr\KeyManager.Library.KeyStore.HSM_PKCS11.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreLCPUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.LCP.UI.TargetDir)\fr\KeyManager.Library.KeyStore.LCP.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreNXP_SAMUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetDir)\fr\KeyManager.Library.KeyStore.NXP_SAM.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreSAM_SEUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetDir)\fr\KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreCNGUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.CNG.UI.TargetDir)\fr\KeyManager.Library.KeyStore.CNG.UI.resources.dll" ?>
+  <?define KeyManagerLibraryKeyStoreKeePassUIResourcesFrPath = "$(var.KeyManager.Library.KeyStore.KeePass.UI.TargetDir)\fr\KeyManager.Library.KeyStore.KeePass.UI.resources.dll" ?>
+<?endif ?>
+
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui" xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
 	<Package Name="$(var.ProductName)" Version="$(var.Version)" Manufacturer="$(var.Manufacturer)" UpgradeCode="fd14ef4f-fe2a-44ce-a744-9d0103039487" InstallerVersion="200">
 		
@@ -178,10 +246,10 @@
         </RegistryKey>
       </Component>
       <Component Id="KeyManagerComponent">
-        <File Id="___var.KeyManager.TargetPath_" Source="$(var.KeyManager.TargetPath)" />
+        <File Id="___var.KeyManager.TargetPath_" Source="$(var.KeyManagerPath)" />
       </Component>
       <Component Id="KeyManagerExeComponent">
-        <File Id="___var.KeyManagerExe.TargetPath_" Source="$(var.KeyManager.TargetDir)\KeyManager.exe" />
+        <File Id="___var.KeyManagerExe.TargetPath_" Source="$(var.KeyManagerExePath)" />
       </Component>
       <Component Id="KeyManagerDepsComponent">
         <File Id="___var.KeyManager.deps.TargetPath_" Source="$(var.KeyManager.TargetDir)\KeyManager.deps.json" />
@@ -190,129 +258,129 @@
         <File Id="___var.KeyManager.runtimeconfig.TargetPath_" Source="$(var.KeyManager.TargetDir)\KeyManager.runtimeconfig.json" />
       </Component>
       <Component Id="KeyManagerLibraryComponent">
-        <File Id="___var.KeyManager.Library.TargetPath_" Source="$(var.KeyManager.Library.TargetPath)" />
+        <File Id="___var.KeyManager.Library.TargetPath_" Source="$(var.KeyManagerLibraryPath)" />
       </Component>
       <Component Id="KeyManagerLibraryKeyGenComponent">
-        <File Id="___var.KeyManager.Library.KeyGen.TargetPath_" Source="$(var.KeyManager.Library.KeyGen.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyGen.TargetPath_" Source="$(var.KeyManagerLibraryKeyGenPath)" />
       </Component>
       <Component Id="KeyManagerLibraryPluginComponent">
-        <File Id="___var.KeyManager.Library.Plugin.TargetPath_" Source="$(var.KeyManager.Library.Plugin.TargetPath)" />
+        <File Id="___var.KeyManager.Library.Plugin.TargetPath_" Source="$(var.KeyManagerLibraryPluginPath)" />
       </Component>
       <Component Id="KeyManagerLibraryPluginUIComponent">
-        <File Id="___var.KeyManager.Library.Plugin.UI.TargetPath_" Source="$(var.KeyManager.Library.Plugin.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.Plugin.UI.TargetPath_" Source="$(var.KeyManagerLibraryPluginUIPath)" />
       </Component>
       <Component Id="KeyManagerLibraryUIComponent">
-        <File Id="___var.KeyManager.Library.UI.TargetPath_" Source="$(var.KeyManager.Library.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.UI.TargetPath_" Source="$(var.KeyManagerLibraryUIPath)" />
       </Component>
     </ComponentGroup>
 
     <ComponentGroup Id="FilePluginComponents" Directory="FILEPLUGIN">
       <Component Id="KeyManagerLibraryKeyStoreFileComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.File.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.File.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.File.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreFilePath)" />
       </Component>
       <Component Id="KeyManagerLibraryKeyStoreFileUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.File.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.File.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.File.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreFileUIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="HSM_PKCS11PluginComponents" Directory="HSM_PKCS11PLUGIN">
       <Component Id="KeyManagerLibraryHSM_PKCS11Component">
-        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.HSM_PKCS11.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreHSM_PKCS11Path)" />
       </Component>
       <Component Id="KeyManagerLibraryHSM_PKCS11UIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreHSM_PKCS11UIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="LCPPluginComponents" Directory="LCPPLUGIN">
       <Component Id="KeyManagerLibraryLCPComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.LCP.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.LCP.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.LCP.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreLCPPath)" />
       </Component>
       <Component Id="KeyManagerLibraryLCPUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.LCP.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.LCP.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.LCP.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreLCPUIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="MemoryPluginComponents" Directory="MEMORYPLUGIN">
       <Component Id="KeyManagerLibraryMemoryComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.Memory.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.Memory.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.Memory.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreMemoryPath)" />
       </Component>
       <Component Id="KeyManagerLibraryMemoryUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.Memory.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.Memory.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.Memory.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreMemoryUIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="NXP_SAMPluginComponents" Directory="NXP_SAMPLUGIN">
       <Component Id="KeyManagerLibraryNXP_SAMComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.NXP_SAM.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreNXP_SAMPath)" />
       </Component>
       <Component Id="KeyManagerLibraryNXP_SAMUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreNXP_SAMUIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="CNGPluginComponents" Directory="CNGPLUGIN">
       <Component Id="KeyManagerLibraryCNGComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.CNG.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.CNG.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.CNG.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreCNGPath)" />
       </Component>
       <Component Id="KeyManagerLibraryCNGUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.CNG.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.CNG.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.CNG.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreCNGUIPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="SAM_SEPluginComponents" Directory="SAM_SEPLUGIN">
       <Component Id="KeyManagerLibraryKeyStoreSAM_SEComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.SAM_SE.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreSAM_SEPath)" />
       </Component>
       <Component Id="KeyManagerLibraryKeyStoreSAM_SEUIComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetPath)" />
+        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreSAM_SEUIPath)" />
       </Component>
     </ComponentGroup>
 	<ComponentGroup Id="KeePassPluginComponents" Directory="KEEPASSPLUGIN">
 		<Component Id="KeyManagerLibraryKeyStoreKeePassComponent">
-			<File Id="___var.KeyManager.Library.KeyStore.KeePass.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.KeePass.TargetPath)" />
+			<File Id="___var.KeyManager.Library.KeyStore.KeePass.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreKeePassPath)" />
 		</Component>
 		<Component Id="KeyManagerLibraryKeyStoreKeePassUIComponent">
-			<File Id="___var.KeyManager.Library.KeyStore.KeePass.UI.TargetPath_" Source="$(var.KeyManager.Library.KeyStore.KeePass.UI.TargetPath)" />
+			<File Id="___var.KeyManager.Library.KeyStore.KeePass.UI.TargetPath_" Source="$(var.KeyManagerLibraryKeyStoreKeePassUIPath)" />
 		</Component>
 	</ComponentGroup>
 
     <ComponentGroup Id="KeyManagerResourcesFR" Directory="RESOURCESFR">
       <Component Id="KeyManagerResourcesFRComponent">
-        <File Id="___var.KeyManager.ResourcesFR_" Source="$(var.KeyManager.TargetDir)\fr\KeyManager.resources.dll" />
+        <File Id="___var.KeyManager.ResourcesFR_" Source="$(var.KeyManagerResourcesFrPath)" />
       </Component>
       <Component Id="KeyManagerLibraryUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.UI.ResourcesFR_" Source="$(var.KeyManager.Library.UI.TargetDir)\fr\KeyManager.Library.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
 
     <ComponentGroup Id="FilePluginResourcesFR" Directory="FILEPLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreFileUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.File.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.File.UI.TargetDir)\fr\KeyManager.Library.KeyStore.File.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.File.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreFileUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="HSM_PKCS11PluginResourcesFR" Directory="HSM_PKCS11PLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreHSM_PKCS11UIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.TargetDir)\fr\KeyManager.Library.KeyStore.HSM_PKCS11.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.HSM_PKCS11.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreHSM_PKCS11UIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="LCPPluginResourcesFR" Directory="LCPPLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreLCPUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.LCP.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.LCP.UI.TargetDir)\fr\KeyManager.Library.KeyStore.LCP.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.LCP.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreLCPUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="NXP_SAMPluginResourcesFR" Directory="NXP_SAMPLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreNXP_SAMUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.NXP_SAM.UI.TargetDir)\fr\KeyManager.Library.KeyStore.NXP_SAM.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.NXP_SAM.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreNXP_SAMUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="SAM_SEPluginResourcesFR" Directory="SAM_SEPLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreSAM_SEUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.SAM_SE.UI.TargetDir)\fr\KeyManager.Library.KeyStore.SAM_SE.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.SAM_SE.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreSAM_SEUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="CNGPluginResourcesFR" Directory="CNGPLUGINFR">
       <Component Id="KeyManagerLibraryKeyStoreCNGUIResourcesFRComponent">
-        <File Id="___var.KeyManager.Library.KeyStore.CNG.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.CNG.UI.TargetDir)\fr\KeyManager.Library.KeyStore.CNG.UI.resources.dll" />
+        <File Id="___var.KeyManager.Library.KeyStore.CNG.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreCNGUIResourcesFrPath)" />
       </Component>
     </ComponentGroup>
 	<ComponentGroup Id="KeePassPluginResourcesFR" Directory="KEEPASSPLUGINFR">
 	  <Component Id="KeyManagerLibraryKeyStoreKeePassUIResourcesFRComponent">
-		<File Id="___var.KeyManager.Library.KeyStore.KeePass.UI.ResourcesFR_" Source="$(var.KeyManager.Library.KeyStore.KeePass.UI.TargetDir)\fr\KeyManager.Library.KeyStore.KeePass.UI.resources.dll" />
+		<File Id="___var.KeyManager.Library.KeyStore.KeePass.UI.ResourcesFR_" Source="$(var.KeyManagerLibraryKeyStoreKeePassUIResourcesFrPath)" />
 	  </Component>
 	</ComponentGroup>
 
