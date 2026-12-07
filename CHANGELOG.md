@@ -1,5 +1,7 @@
-# Unreleased
+# v1.29.1 - 12/07/2026
  - Fix diversification input padding to use the configured target length in bytes and the preceding fragments
+ - Fix uncaught exception when browsing local files if a drive access is forbidden
+ - Remove leak.leosac.com service links
 
 # v1.29.0 - 10/13/2026
  - Make latest edited key entry highlight more visible

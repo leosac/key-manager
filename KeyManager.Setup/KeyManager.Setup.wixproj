@@ -1,10 +1,16 @@
-<Project Sdk="WixToolset.Sdk/6.0.0">
+﻿<Project Sdk="WixToolset.Sdk/6.0.0">
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
     <DefineConstants>Debug</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
     <DefineConstants>Debug</DefineConstants>
   </PropertyGroup>
+    <PropertyGroup>
+	    <AcceptEula>wix7</AcceptEula>
+	    <InstallerVersion>$(ProductReleaseVersion).0</InstallerVersion>
+	    <DefineConstants>$(DefineConstants);Version=$(InstallerVersion)</DefineConstants>
+	    <OutputName>$(MSBuildProjectName)-$(ProductReleaseVersion)</OutputName>
+    </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\KeyManager.Library.KeyGen\KeyManager.Library.KeyGen.csproj" />
     <ProjectReference Include="..\KeyManager.Library.KeyStore.CNG.UI\KeyManager.Library.KeyStore.CNG.UI.csproj" />

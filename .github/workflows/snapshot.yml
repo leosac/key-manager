@@ -1,0 +1,45 @@
+name: Snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional numeric version (e.g. 1.28.0); snapshot date/run suffix is automatic. Blank uses the project version.'
+        required: false
+        type: string
+        default: ''
+      append-run-number:
+        description: 'Append the run number; disable to reuse the daily MSI filename and Docker tag.'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  packages: write
+  id-token: write
+
+jobs:
+  configuration:
+    uses: leosac/github-actions/.github/workflows/load-config.yml@main
+    with:
+      channel: snapshot
+  snapshot:
+    needs: configuration
+    uses: leosac/github-actions/.github/workflows/prerelease.yml@main
+    secrets: inherit
+    with:
+      channel: snapshot
+      version: ${{ inputs.version }}
+      append-run-number: ${{ inputs.append-run-number }}
+      sign: ${{ github.ref == 'refs/heads/main' }}
+      runner: windows-latest
+      dotnet-version: ${{ needs.configuration.outputs.dotnet-version }}
+      solution: ${{ needs.configuration.outputs.solution }}
+      package-path: ${{ needs.configuration.outputs.package-path }}
+      projects: ${{ needs.configuration.outputs.projects }}
+      signing-patterns: ${{ needs.configuration.outputs.signing-patterns }}
+      installers: ${{ needs.configuration.outputs.installers }}
+      ftp-targets: >-
+        [{"pattern":"KeyManager.Setup-*.msi","directory":"/"}]

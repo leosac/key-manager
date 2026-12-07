@@ -1,0 +1,74 @@
+name: Promote release
+
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      build-run-id:
+        description: Successful tag build run ID
+        required: true
+        type: string
+      tag:
+        description: Existing tag to promote
+        required: true
+        type: string
+      prerelease:
+        description: Mark the GitHub Release as a prerelease.
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+  id-token: write
+
+jobs:
+  configuration:
+    uses: leosac/github-actions/.github/workflows/load-config.yml@main
+    with:
+      channel: release
+  promote:
+    needs: configuration
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    uses: leosac/github-actions/.github/workflows/promote-release.yml@main
+    with:
+      build-run-id: ${{ github.event.workflow_run.id && format('{0}', github.event.workflow_run.id) || inputs.build-run-id }}
+      tag: ${{ inputs.tag || '' }}
+      solution: ${{ needs.configuration.outputs.solution }}
+      dotnet-version: ${{ needs.configuration.outputs.dotnet-version }}
+      environment: publish
+      sign: true
+      projects: ${{ needs.configuration.outputs.projects }}
+      signing-patterns: ${{ needs.configuration.outputs.signing-patterns }}
+      installers: ${{ needs.configuration.outputs.installers }}
+      prepare-only: true
+
+  publish:
+    needs: [configuration, promote]
+    if: needs.promote.result == 'success' && needs.promote.outputs.tag != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: promote-release-tag-${{ github.repository }}-${{ needs.promote.outputs.tag }}
+      cancel-in-progress: false
+    environment: publish
+    permissions:
+      contents: write
+      actions: read
+      id-token: write
+    steps:
+      - name: Publish verified release
+        uses: leosac/github-actions/actions/publish-release@main
+        with:
+          build-run-id: ${{ github.event.workflow_run.id && format('{0}', github.event.workflow_run.id) || inputs.build-run-id }}
+          build-attempt: ${{ needs.promote.outputs.attempt }}
+          build-sha: ${{ needs.promote.outputs.sha }}
+          tag: ${{ needs.promote.outputs.tag }}
+          dotnet-version: ${{ needs.configuration.outputs.dotnet-version }}
+          nuget-user: ${{ vars.NUGET_USER }}
+          prerelease: ${{ inputs.prerelease || false }}

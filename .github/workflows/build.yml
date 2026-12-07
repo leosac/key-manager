@@ -2,30 +2,28 @@ name: Build
 
 on:
   push:
-    branches:
-      - '*'
+    branches: ['**']
+    tags: ['**']
   pull_request:
-    branches: [ master, develop ]
+    branches: [ main, develop ]
+
+permissions:
+  contents: read
+  actions: read
+  packages: write
 
 jobs:
+  configuration:
+    uses: leosac/github-actions/.github/workflows/load-config.yml@main
+    with:
+      channel: build
   build:
-
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: ['windows-latest']
-        dotnet-version: ['10.0.x' ]
-
-    steps:
-    - uses: actions/checkout@v3
-    - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
-      uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: ${{ matrix.dotnet-version }}
-    - name: Install dependencies
-      run: dotnet restore
-    - name: Build
-      run: dotnet build --configuration Release --no-restore
-    - name: Test
-      run: dotnet test --no-restore --verbosity normal
+    needs: configuration
+    uses: leosac/github-actions/.github/workflows/dotnet.yml@main
+    with:
+      runner: windows-latest
+      dotnet-version: ${{ needs.configuration.outputs.dotnet-version }}
+      solution: ${{ needs.configuration.outputs.solution }}
+      package-path: ${{ needs.configuration.outputs.package-path }}
+      projects: ${{ needs.configuration.outputs.projects }}
+      installers: ${{ needs.configuration.outputs.installers }}
