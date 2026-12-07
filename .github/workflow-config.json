@@ -1,7 +1,15 @@
 {
   "solution": "KeyManager.sln",
   "dotnetVersion": "10.0.x",
-  "packagePath": "KeyManager.Library.KeyStore.File/bin/Release/*.nupkg",
+  "packagePath": [
+    "KeyManager.Library/bin/Release/*.nupkg",
+	"KeyManager.Library.KeyGen/bin/Release/*.nupkg",
+	"KeyManager.Library.KeyStore.File/bin/Release/*.nupkg",
+	"KeyManager.Library.KeyStore.LCP/bin/Release/*.nupkg",
+	"KeyManager.Library.Plugin.UI/bin/Release/*.nupkg",
+	"KeyManager.Library.Plugin/bin/Release/*.nupkg",
+	"KeyManager.Library.UI/bin/Release/*.nupkg"
+  ],
   "projects": [
     {
       "name": "key-manager",
