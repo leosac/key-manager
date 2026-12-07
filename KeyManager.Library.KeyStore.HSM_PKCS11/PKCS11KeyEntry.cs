@@ -6,7 +6,7 @@ namespace Leosac.KeyManager.Library.KeyStore.HSM_PKCS11
 {
     public abstract class PKCS11KeyEntry : KeyEntry
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(PKCS11KeyEntry));
 
         protected PKCS11KeyEntry()
         {

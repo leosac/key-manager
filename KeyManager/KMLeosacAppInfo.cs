@@ -106,11 +106,16 @@ namespace Leosac.KeyManager
                             if (ks == null)
                                 return;
                         }
+                        if (ks == null)
+                        {
+                            log.Warn("No key store was provided for navigation.");
+                            return;
+                        }
                         var snackbar = model.SnackbarMessageQueue;
                         EventHandler<string>? messageHandler = null;
                         messageHandler = (_, message) => { SnackbarHelper.EnqueueMessage(snackbar, message); };
                         editModel.KeyStore = ks;
-                        editModel.KeyStore.UserMessageNotified += messageHandler;
+                        ks.UserMessageNotified += messageHandler;
                         editModel.Favorite = fav;
                         await editModel.OpenKeyStore();
 

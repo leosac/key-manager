@@ -6,7 +6,7 @@ namespace Leosac.KeyManager.Library.UI.Domain
 {
     public abstract class LinkDialogViewModel : ObservableValidator
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(LinkDialogViewModel));
 
         protected LinkDialogViewModel()
         {

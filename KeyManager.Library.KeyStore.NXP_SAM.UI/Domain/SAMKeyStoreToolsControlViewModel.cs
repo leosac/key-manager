@@ -11,7 +11,7 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM.UI.Domain
 {
     public class SAMKeyStoreToolsControlViewModel : KeyStoreAdditionalControlViewModel
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(SAMKeyStoreToolsControlViewModel));
 
         public SAMKeyStoreToolsControlViewModel()
         {
@@ -88,8 +88,8 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM.UI.Domain
             set => SetProperty(ref _rfidReaderProvider, value);
         }
 
-        private string _rfidReaderUnit;
-        public string RFIDReaderUnit
+        private string? _rfidReaderUnit;
+        public string? RFIDReaderUnit
         {
             get => _rfidReaderUnit;
             set => SetProperty(ref _rfidReaderUnit, value);
@@ -332,7 +332,7 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM.UI.Domain
                 {
                     var ks = KeyStore as SAMKeyStore;
                     var cmd = ks?.Chip?.getCommands();
-                    if (cmd is SAMAV2ISO7816Commands samav2cmd)
+                    if (ks != null && cmd is SAMAV2ISO7816Commands samav2cmd)
                     {
                         var lla = LibLogicalAccess.LibraryManager.getInstance();
                         var rp = lla.getReaderProvider(RFIDReaderProvider);

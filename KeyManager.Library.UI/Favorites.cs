@@ -13,7 +13,7 @@ namespace Leosac.KeyManager.Library.UI
 {
     public class Favorites : PermanentConfig<Favorites>
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(Favorites));
         private static KMSettings? _settings;
 
         private readonly Dictionary<string, Favorite> _index = new(StringComparer.OrdinalIgnoreCase);

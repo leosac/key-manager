@@ -10,7 +10,7 @@ namespace Leosac.KeyManager.Library.UI
     /// </summary>
     public partial class KeyCeremonySetupControl : UserControl
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(KeyCeremonySetupControl));
 
         public KeyCeremonySetupControl()
         {

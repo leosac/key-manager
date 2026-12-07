@@ -18,7 +18,7 @@ namespace Leosac.KeyManager.Library.KeyStore.SAM_SE.UI.Domain
 {
     public class SAM_SEKeyStoreToolsControlViewModel : KeyStoreAdditionalControlViewModel
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(SAM_SEKeyStoreToolsControlViewModel));
         public SAM_SEKeyStoreToolsControlViewModel()
         {
             SAM_SELockCommand = new RelayCommand(SAM_SELockState);

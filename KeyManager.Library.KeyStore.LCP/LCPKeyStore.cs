@@ -8,7 +8,7 @@ namespace Leosac.KeyManager.Library.KeyStore.LCP
 {
     public class LCPKeyStore : KeyStore
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(LCPKeyStore));
 
         private IAuthenticationAPI? _authAPI;
         private ICredentialKeyAPI? _keyAPI;

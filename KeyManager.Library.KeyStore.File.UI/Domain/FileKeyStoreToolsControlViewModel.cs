@@ -10,7 +10,7 @@ namespace Leosac.KeyManager.Library.KeyStore.File.UI.Domain
 {
     public class FileKeyStoreToolsControlViewModel : KeyStoreAdditionalControlViewModel
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(FileKeyStoreToolsControlViewModel));
 
         public FileKeyStoreToolsControlViewModel()
         {

@@ -464,12 +464,13 @@ namespace Leosac.KeyManager.Library.KeyStore.SAM_SE.UI.Domain
             try
             {
                 Mouse.OverrideCursor = Cursors.Wait;
-                if (SAM_SEKeyStore == null || SAM_SEKeyStore!.GetSAM_SEDll() == null || SAM_SEKeyStore!.GetSAM_SEDll()!.GetCurrentProgrammingStation() == null)
+                var station = SAM_SEKeyStore?.GetSAM_SEDll()?.GetCurrentProgrammingStation();
+                if (station == null)
                 {
                     SnackbarHelper.EnqueueMessage(SnackbarMessageQueue, Resources.UpdateFailed);
                     return;
                 }
-                SAM_SEKeyStore.GetSAM_SEDll().GetCurrentProgrammingStation().SAM_SE.Certificates.UpdateArchive();
+                station.SAM_SE.Certificates.UpdateArchive();
                 log.Info("Updating SAM-SE archive succeeded.");
                 SnackbarHelper.EnqueueMessage(SnackbarMessageQueue, Resources.UpdateSuccess);
             }

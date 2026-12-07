@@ -105,7 +105,7 @@ namespace Leosac.KeyManager.Library.KeyStore.SAM_SE
 
             }
         }
-        public String TypeName { get; set; } = String.Empty;
+        public String? TypeName { get; set; } = String.Empty;
 
         private void UpdateToolTipContent()
         {
@@ -172,7 +172,7 @@ namespace Leosac.KeyManager.Library.KeyStore.SAM_SE
             return (CommonName == p.CommonName && Type == p.Type);
         }
 
-        public override int GetHashCode() => (CommonName).GetHashCode();
+        public override int GetHashCode() => HashCode.Combine(CommonName, Type);
 
         public static bool operator ==(SAM_SEKeyStoreCertificatesProperties? lhs, SAM_SEKeyStoreCertificatesProperties? rhs)
         {

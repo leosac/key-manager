@@ -8,7 +8,7 @@ namespace Leosac.KeyManager.Library.KeyStore.File
     {
         public static string LeosacKeyFileExtension => ".leok";
 
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(FileKeyStore));
 
         public FileKeyStore()
         {

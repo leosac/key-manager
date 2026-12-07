@@ -8,7 +8,7 @@ namespace Leosac.KeyManager.Library.KeyStore.CNG
     public class CNGKeyStore : KeyStore
     {
 #pragma warning disable CA1416 // Validate platform compatibility
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(CNGKeyStore));
 
         SafeNCRYPT_PROV_HANDLE _phProvider = SafeNCRYPT_PROV_HANDLE.Null;
 
@@ -47,7 +47,7 @@ namespace Leosac.KeyManager.Library.KeyStore.CNG
             get => [KeyEntryClass.Symmetric, KeyEntryClass.Asymmetric];
         }
 
-        public static string?[] GetExistingProviders()
+        public static string[] GetExistingProviders()
         {
             uint pdwProviderCount = 0;
             SafeNCryptBuffer ppProviderList;
@@ -179,6 +179,10 @@ namespace Leosac.KeyManager.Library.KeyStore.CNG
                 if (string.IsNullOrEmpty(cryptogram.Value))
                 {
                     throw new KeyStoreException("The cryptogram value is empty.");
+                }
+                if (string.IsNullOrEmpty(change.Identifier.Id))
+                {
+                    throw new KeyStoreException("The key entry identifier is empty.");
                 }
 
                 _NCryptImportKey(change.Identifier.Id, phWrappingKey, "CipherKeyBlob", Convert.FromHexString(cryptogram.Value), null);

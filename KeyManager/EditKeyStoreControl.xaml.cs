@@ -17,11 +17,11 @@ namespace Leosac.KeyManager
             InitializeComponent();
         }
 
-        private void BtnCloseKeyStore_Click(object sender, RoutedEventArgs e)
+        private async void BtnCloseKeyStore_Click(object sender, RoutedEventArgs e)
         {
             if (DataContext is EditKeyStoreControlViewModel model)
             {
-                model.CloseKeyStore();
+                await model.CloseKeyStore();
             }
         }
 

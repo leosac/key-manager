@@ -12,7 +12,7 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM
         public static uint SAM_AV2_MAX_ASYMMETRIC_RSA_ENTRIES => 3;
         public static uint SAM_AV3_MAX_ASYMMETRIC_ECC_ENTRIES => 8;
 
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(SAMKeyStore));
 
         private const string ATTRIBUTE_UID = "uid";
         private const string AV1_DEPRECATED_MSG = "Inserted SAM is not in AV2 mode, AV1 support has been deprecated, please check to option to auto switch to AV2 or manually perform a Switch.";
@@ -775,7 +775,6 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM
                             pkiSet.setForceHostUsage(asamkey.SAMProperties.ForceHostInternalUsage);
                         }
 
-                        bool updateSettingsOnly = true;
                         var n = new ByteVector();
                         var e = new ByteVector();
                         var p = new ByteVector();
@@ -789,7 +788,6 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM
                             if (containers[0].IsConfigured())
                             {
                                 log.Info("Updating value for key");
-                                updateSettingsOnly = false;
 
                                 bool hasPrivateKey = false;
                                 var keyMaterial = containers[0].Key.Materials.FirstOrDefault(k => k.Name == KeyMaterial.PRIVATE_KEY && !string.IsNullOrEmpty(k.Value));

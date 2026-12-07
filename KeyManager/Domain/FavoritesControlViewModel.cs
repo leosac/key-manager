@@ -16,7 +16,7 @@ namespace Leosac.KeyManager.Domain
 {
     public class FavoritesControlViewModel : ObservableValidator
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(FavoritesControlViewModel));
 
         protected ISnackbarMessageQueue _snackbarMessageQueue;
 

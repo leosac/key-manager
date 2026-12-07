@@ -6,7 +6,7 @@ namespace Leosac.KeyManager.Library.KeyStore.NXP_SAM.ISLOG
 {
     public class ISLOGKeyStore : KeyStore
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(ISLOGKeyStore));
 
         private readonly IDictionary<int, SAMSymmetricKeyEntry> _keyEntries;
 

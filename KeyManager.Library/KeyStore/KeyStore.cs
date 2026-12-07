@@ -10,7 +10,7 @@ namespace Leosac.KeyManager.Library.KeyStore
     /// </summary>
     public abstract class KeyStore
     {
-        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod()?.DeclaringType);
+        private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(KeyStore));
 
         public const string ATTRIBUTE_NAME = "name";
         public const string ATTRIBUTE_HEXNAME = "hexname";
