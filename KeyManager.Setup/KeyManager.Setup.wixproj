@@ -146,6 +146,21 @@
     <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
     <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
   </ItemGroup>
+  <PropertyGroup>
+    <LLAMergeVersion>3.8.1</LLAMergeVersion>
+    <LLAMergeArch Condition="'$(Platform)' == 'x86'">x86</LLAMergeArch>
+    <LLAMergeArch Condition="'$(LLAMergeArch)' == ''">x64</LLAMergeArch>
+    <LLAMergeHash Condition="'$(LLAMergeArch)' == 'x64'">9bbdcb3773db5b4d4f2e0afaffc978cea8c70c74d9b88d26f22756cb950cab8d</LLAMergeHash>
+    <LLAMergeHash Condition="'$(LLAMergeArch)' == 'x86'">a469dea25b8bebe91a67e31f7d68c5116e5a7b6b5d9f98ea803026ca9f175455</LLAMergeHash>
+    <LLAMergeDir>$(MSBuildProjectDirectory)\packages\liblogicalaccess-swig\msm\</LLAMergeDir>
+    <LLAMergeFile>LibLogicalAccessNetCEMerge-$(LLAMergeArch).msm</LLAMergeFile>
+  </PropertyGroup>
+  <!-- Fetches the pinned LibLogicalAccess merge module from the liblogicalaccess-swig release and verifies its SHA-256. -->
+  <Target Name="RestoreLLAMergeModule" BeforeTargets="BeforeBuild;CoreCompile">
+    <MakeDir Directories="$(LLAMergeDir)" />
+    <DownloadFile Condition="!Exists('$(LLAMergeDir)$(LLAMergeFile)')" SourceUrl="https://github.com/liblogicalaccess/liblogicalaccess-swig/releases/download/$(LLAMergeVersion)/$(LLAMergeFile)" DestinationFolder="$(LLAMergeDir)" Retries="3" />
+    <VerifyFileHash File="$(LLAMergeDir)$(LLAMergeFile)" Algorithm="SHA256" Hash="$(LLAMergeHash)" />
+  </Target>
   <Target Name="TrackSigningInputs" BeforeTargets="ReadPreviousBindInputsAndBuiltOutputs">
     <WriteLinesToFile File="$(IntermediateOutputPath)SigningInputs.txt"
                       Lines="SignedBinariesPath=$(SignedBinariesPath)" Overwrite="true" WriteOnlyWhenDifferent="true" />
